@@ -188,19 +188,96 @@ const PIN_PENGAWAS = "9999";
 // 4) Maksimal pelanggaran keluar aplikasi
 const MAKSIMAL_PELANGGARAN = 2;
 
-// 5) Konfigurasi 11 Mapel + token + 40 kunci jawaban
+// 5) Konfigurasi 11 Mapel + token + 40 kunci jawaban (BERDASARKAN TINGKAT KELAS)
 const KONFIGURASI_MAPEL = {
-  PAI2026: { nama: "Pendidikan Agama dan Budi Pekerti", kunci: "ABCDABCDABCDABCDABCDABCDABCDABCDABCDABCD" },
-  PKN2026: { nama: "Pendidikan Pancasila (PPKn)", kunci: "BACDBACDBACDBACDBACDBACDBACDBACDBACDBACD" },
-  BIN2026: { nama: "Bahasa Indonesia", kunci: "CABDCABDCABDCABDCABDCABDCABDCABDCABDCABD" },
-  MTK2026: { nama: "Matematika", kunci: "DCBADCBADCBADCBADCBADCBADCBADCBADCBADCBA" },
-  IPA2026: { nama: "Ilmu Pengetahuan Alam (IPA)", kunci: "ABABABABABABABABABABABABABABABABABABABAB" },
-  IPS2026: { nama: "Ilmu Pengetahuan Sosial (IPS)", kunci: "CDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCD" },
-  ING2026: { nama: "Bahasa Inggris", kunci: "ACBDACBDACBDACBDACBDACBDACBDACBDACBDACBD" },
-  PJK2026: { nama: "Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)", kunci: "BDACBDACBDACBDACBDACBDACBDACBDACBDACBDAC" },
-  INF2026: { nama: "Informatika (TIK)", kunci: "DABCDABCDABCDABCDABCDABCDABCDABCDABCDABC" },
-  SBD2026: { nama: "Seni Budaya", kunci: "CADBCADBCADBCADBCADBCADBCADBCADBCADBCADB" },
-  PKY2026: { nama: "Prakarya / Muatan Lokal", kunci: "BCDABCDABCDABCDABCDABCDABCDABCDABCDABCDA" }
+  PAI2026: { 
+    nama: "Pendidikan Agama dan Budi Pekerti", 
+    kunci: {
+      "7": "ABCDABCDABCDABCDABCDABCDABCDABCDABCDABCD",
+      "8": "BACDBACDBACDBACDBACDBACDBACDBACDBACDBACD",
+      "9": "CABDCABDCABDCABDCABDCABDCABDCABDCABDCABD"
+    }
+  },
+  PKN2026: { 
+    nama: "Pendidikan Pancasila (PPKn)", 
+    kunci: {
+      "7": "DCBADCBADCBADCBADCBADCBADCBADCBADCBADCBA",
+      "8": "ABABABABABABABABABABABABABABABABABABABAB",
+      "9": "CDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCDCD"
+    }
+  },
+  BIN2026: { 
+    nama: "Bahasa Indonesia", 
+    kunci: {
+      "7": "ACBDACBDACBDACBDACBDACBDACBDACBDACBDACBD",
+      "8": "BDACBDACBDACBDACBDACBDACBDACBDACBDACBDAC",
+      "9": "DABCDABCDABCDABCDABCDABCDABCDABCDABCDABC"
+    }
+  },
+  MTK2026: { 
+    nama: "Matematika", 
+    kunci: {
+      "7": "CADBCADBCADBCADBCADBCADBCADBCADBCADBCADB",
+      "8": "BCDABCDABCDABCDABCDABCDABCDABCDABCDABCDA",
+      "9": "ADCBADCBADCBADCBADCBADCBADCBADCBADCBADCB"
+    }
+  },
+  IPA2026: { 
+    nama: "Ilmu Pengetahuan Alam (IPA)", 
+    kunci: {
+      "7": "BADCBADCBADCBADCBADCBADCBADCBADCBADCBADC",
+      "8": "CBADCBADCBADCBADCBADCBADCBADCBADCBADCBAD",
+      "9": "DCBADCBADCBADCBADCBADCBADCBADCBADCBADCBA"
+    }
+  },
+  IPS2026: { 
+    nama: "Ilmu Pengetahuan Sosial (IPS)", 
+    kunci: {
+      "7": "ADCBADCBADCBADCBADCBADCBADCBADCBADCBADCB",
+      "8": "DBCADBCADBCADBCADBCADBCADBCADBCADBCADBCA",
+      "9": "CADBCADBCADBCADBCADBCADBCADBCADBCADBCADB"
+    }
+  },
+  ING2026: { 
+    nama: "Bahasa Inggris", 
+    kunci: {
+      "7": "BADCABDCABDCABDCABDCABDCABDCABDCABDCABDC",
+      "8": "DCABDCABDCABDCABDCABDCABDCABDCABDCABDCAB",
+      "9": "ABDCABDCABDCABDCABDCABDCABDCABDCABDCABDC"
+    }
+  },
+  PJK2026: { 
+    nama: "Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)", 
+    kunci: {
+      "7": "CDABCDABCDABCDABCDABCDABCDABCDABCDABCDAB",
+      "8": "BCDABCDABCDABCDABCDABCDABCDABCDABCDABCDA",
+      "9": "DABCDABCDABCDABCDABCDABCDABCDABCDABCDABC"
+    }
+  },
+  INF2026: { 
+    nama: "Informatika (TIK)", 
+    kunci: {
+      "7": "ACBDACBDACBDACBDACBDACBDACBDACBDACBDACBD",
+      "8": "CADBCADBCADBCADBCADBCADBCADBCADBCADBCADB",
+      "9": "DCBADCBADCBADCBADCBADCBADCBADCBADCBADCBA"
+    }
+  },
+  SBD2026: { 
+    nama: "Seni Budaya", 
+    kunci: {
+      "7": "BACDBACDBACDBACDBACDBACDBACDBACDBACDBACD",
+      "8": "ABDCABDCABDCABDCABDCABDCABDCABDCABDCABDC",
+      "9": "CDBACDBACDBACDBACDBACDBACDBACDBACDBACDBA"
+    }
+  },
+  PKY2026: { 
+    nama: "Prakarya / Muatan Lokal", 
+    kunci: {
+      "7": "DBACDBACDBACDBACDBACDBACDBACDBACDBACDBAC",
+      "8": "ACDBACDBACDBACDBACDBACDBACDBACDBACDBACDB",
+      "9": "BDACBDACBDACBDACBDACBDACBDACBDACBDACBDAC"
+    }
+  }
 };
 
 // 6) Database Kelas & Siswa (33 kelas: 7A–7K, 8A–8K, 9A–9K)
@@ -295,7 +372,8 @@ function validasiToken(){
     pesan('pesanToken','Token ujian tidak valid. Periksa kembali.','error');
     return;
   }
-  sesi = { token, nama: mapel.nama, kunci: mapel.kunci };
+  // Menyimpan nama mapel dan referensi kunci jawaban per tingkat
+  sesi = { token, nama: mapel.nama, kunciPerTingkat: mapel.kunci };
   pesan('pesanToken','','');
   $('namaMapelAktif').textContent = mapel.nama;
   isiDropdownKelas();
@@ -348,8 +426,15 @@ function mulaiUjian(){
   const nama = $('pilihNama').value;
   if(!kelas || !nama) return;
 
+  // Menentukan tingkat kelas (7, 8, atau 9) dari string kelas (misal "7A" -> "7")
+  const tingkat = kelas.charAt(0); 
+  
+  // Memilih kunci jawaban yang sesuai dengan tingkat kelas
+  const kunciAktif = sesi.kunciPerTingkat[tingkat] || sesi.kunciPerTingkat["7"];
+
   sesi.kelas = kelas;
   sesi.namaSiswa = nama;
+  sesi.kunci = kunciAktif; // Set kunci jawaban yang sudah disesuaikan
   sesi.mulai = Date.now();
   jawaban = {};
   ragu = {};
@@ -508,7 +593,7 @@ function tandaiRagu(){
 
 /* ================= HITUNG SKOR ================= */
 function hitungSkor(){
-  const kunci = sesi.kunci || "";
+  const kunci = sesi.kunci || ""; // Mengambil kunci yang sudah disesuaikan dengan kelas
   let benar=0, salah=0, kosong=0;
   for(let i=1;i<=TOTAL_SOAL;i++){
     const j = jawaban[i];
