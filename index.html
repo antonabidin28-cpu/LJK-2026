@@ -62,10 +62,6 @@
   .overlay input{max-width:260px;text-align:center;font-size:1.3rem;letter-spacing:6px}
   .overlay .btn-utama{max-width:260px}
   .ikon-lock{font-size:3rem;margin-bottom:12px}
-  .skor-besar{font-size:3rem;font-weight:900;color:var(--biru2);text-align:center}
-  .rincian{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-  .rincian div{background:#f8fafc;border-radius:10px;padding:10px;text-align:center;font-size:.8rem}
-  .rincian b{display:block;font-size:1.2rem;color:var(--biru)}
   .status-kirim{font-size:.8rem;text-align:center;margin-top:12px;padding:10px;border-radius:10px;background:#f8fafc;word-break:break-word}
   .status-kirim.ok{background:#f0fdf4;color:#166534}
   .status-kirim.warn{background:#fffbeb;color:#92400e}
@@ -74,6 +70,20 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .footer-note{text-align:center;font-size:.7rem;color:#94a3b8;padding:12px}
   .petunjuk{font-size:.8rem;color:#64748b;background:#f8fafc;border-radius:10px;padding:10px 12px;margin-top:8px}
+  
+  /* Style khusus untuk teks hasil akhir */
+  .teks-hasil-akhir {
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--teks);
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px 0;
+    font-weight: 600;
+  }
 </style>
 </head>
 <body>
@@ -136,19 +146,18 @@
   </div>
 </section>
 
-<!-- ============ HASIL ============ -->
+<!-- ============ HASIL (DIPERBARUI) ============ -->
 <section id="layarHasil" class="layar">
   <div class="kartu" style="margin-top:20px">
     <h1 style="text-align:center">Hasil Ujian</h1>
     <p class="sub" style="text-align:center" id="hasilMapel">—</p>
-    <div class="skor-besar" id="hasilSkor">0</div>
-    <p class="sub" style="text-align:center;margin-top:-6px">Skor (0–100)</p>
-    <div class="rincian">
-      <div>Benar<b id="hasilBenar">0</b></div>
-      <div>Salah<b id="hasilSalah">0</b></div>
-      <div>Kosong<b id="hasilKosong">0</b></div>
-      <div>Total Soal<b>40</b></div>
+    
+    <!-- Teks pengganti skor -->
+    <div class="teks-hasil-akhir">
+      Hasil Ujian anda sudah di rekap di server!<br><br>
+      <strong>Nilai Rapor = NILAI Ujian + NILAI KEHADIRAN + NILAI SIKAP</strong>
     </div>
+
     <div class="status-kirim" id="statusKirim">—</div>
     <button class="btn-utama" onclick="kembaliKeLogin()">Selesai / Kembali ke Login</button>
   </div>
@@ -372,7 +381,6 @@ function validasiToken(){
     pesan('pesanToken','Token ujian tidak valid. Periksa kembali.','error');
     return;
   }
-  // Menyimpan nama mapel dan referensi kunci jawaban per tingkat
   sesi = { token, nama: mapel.nama, kunciPerTingkat: mapel.kunci };
   pesan('pesanToken','','');
   $('namaMapelAktif').textContent = mapel.nama;
@@ -426,15 +434,12 @@ function mulaiUjian(){
   const nama = $('pilihNama').value;
   if(!kelas || !nama) return;
 
-  // Menentukan tingkat kelas (7, 8, atau 9) dari string kelas (misal "7A" -> "7")
   const tingkat = kelas.charAt(0); 
-  
-  // Memilih kunci jawaban yang sesuai dengan tingkat kelas
   const kunciAktif = sesi.kunciPerTingkat[tingkat] || sesi.kunciPerTingkat["7"];
 
   sesi.kelas = kelas;
   sesi.namaSiswa = nama;
-  sesi.kunci = kunciAktif; // Set kunci jawaban yang sudah disesuaikan
+  sesi.kunci = kunciAktif;
   sesi.mulai = Date.now();
   jawaban = {};
   ragu = {};
@@ -593,7 +598,7 @@ function tandaiRagu(){
 
 /* ================= HITUNG SKOR ================= */
 function hitungSkor(){
-  const kunci = sesi.kunci || ""; // Mengambil kunci yang sudah disesuaikan dengan kelas
+  const kunci = sesi.kunci || "";
   let benar=0, salah=0, kosong=0;
   for(let i=1;i<=TOTAL_SOAL;i++){
     const j = jawaban[i];
@@ -637,10 +642,7 @@ async function selesaikanUjian(trigger){
 
 function tampilkanHasil(hasil){
   $('hasilMapel').textContent = sesi.nama + ' · ' + sesi.kelas;
-  $('hasilSkor').textContent = hasil.skor;
-  $('hasilBenar').textContent = hasil.benar;
-  $('hasilSalah').textContent = hasil.salah;
-  $('hasilKosong').textContent = hasil.kosong;
+  // Bagian yang menampilkan skor besar dan rincian (Benar/Salah/Kosong) dihapus
   $('statusKirim').textContent = 'Mengirim hasil ke server...';
   $('statusKirim').className = 'status-kirim';
   tampilLayar('layarHasil');
@@ -882,11 +884,9 @@ function cekPin(){
 
 /* ================= INISIALISASI ================= */
 window.addEventListener('DOMContentLoaded', ()=>{
-  // Kirim ulang antrean offline yang tertunda
   flushAntreanOffline();
   window.addEventListener('online', flushAntreanOffline);
 
-  // Coba pulihkan sesi yang belum selesai
   if(muatSesiTersimpan() && sesi && deadline > Date.now()){
     $('hdrNama').textContent = sesi.namaSiswa || '—';
     $('hdrKelasMapel').textContent = (sesi.kelas||'') + ' · ' + (sesi.nama||'');
