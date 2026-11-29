@@ -135,7 +135,7 @@
   <div class="grid-nav" id="gridNavigasi"></div>
 
   <div class="soal-box">
-    <div class="nomor-soal">Soal <span id="nomorSoal">1</span> dari 40</div>
+    <div class="nomor-soal">Soal <span id="nomorSoal">1</span> dari <span id="totalSoalTeks">40</span></div>
     <div id="daftarOpsi"></div>
     <div class="nav-soal">
       <button class="btn-outline" style="flex:1" onclick="soalSebelumnya()">← Sebelumnya</button>
@@ -197,7 +197,7 @@ const PIN_PENGAWAS = "9999";
 // 4) Maksimal pelanggaran keluar aplikasi
 const MAKSIMAL_PELANGGARAN = 2;
 
-// 5) Konfigurasi 11 Mapel + token + 40 kunci jawaban (BERDASARKAN TINGKAT KELAS)
+// 5) Konfigurasi Mapel + token + kunci jawaban (BERDASARKAN TINGKAT KELAS)
 const KONFIGURASI_MAPEL = {
   PAI2026: { 
     nama: "Pendidikan Agama dan Budi Pekerti", 
@@ -226,6 +226,7 @@ const KONFIGURASI_MAPEL = {
   MTK2026: { 
     nama: "Matematika", 
     kunci: {
+      // Kunci jawaban di potong menjadi 25 karakter (25 Soal)
       "7": "ACBCBDAACCAABCBCCACDDAACD",
       "8": "DCACCACDCDDDDBADDBCCABCBC",
       "9": "BBAACBBCCACBABCCBDACCBDBC"
@@ -234,6 +235,7 @@ const KONFIGURASI_MAPEL = {
   IPA2026: { 
     nama: "Ilmu Pengetahuan Alam (IPA)", 
     kunci: {
+      // Kunci jawaban di potong menjadi 25 karakter (25 Soal)
       "7": "BBBCCCAAADDDBCDAABCDBCDBA",
       "8": "ABBDBCDBBADAABCAABDACDBC",
       "9": "BABBBBDAAACCABDCAСBBDCBBB"
@@ -271,16 +273,10 @@ const KONFIGURASI_MAPEL = {
       "9": "BCABBABCCABCBBABACCBABBCABBACBBBAAABBBAA"
     }
   },
-  SBD2026: { 
-    nama: "Seni Budaya", 
-    kunci: {
-      "7": "-",
-      "8": "-",
-      "9": "-"
-    }
-  },
+  // Mata pelajaran Seni Budaya (SBD2026) telah dihapus
+  
   PKY2026: { 
-    nama: "Prakarya / Muatan Lokal", 
+    nama: "Prakarya / Seni Musik", // Nama diubah dari Prakarya / Muatan Lokal
     kunci: {
       "7": "DCBABBCACDADCBDABBCCDBCBCACACBDCBADABCAB",
       "8": "BBCBCABBBBACBABBBBBCCABCCBADBBBBBABAABBB",
@@ -347,10 +343,10 @@ let ujianSelesai = false;
 let wakeLock = null;
 let sedangTerkunci = false;
 let blurTimer = null;
+let totalSoalAktif = 40; // Variabel dinamis untuk total soal
 
 /* ================= UTIL ================= */
 const $ = (id) => document.getElementById(id);
-const TOTAL_SOAL = 40;
 const HURUF = ["A","B","C","D"];
 
 function tampilLayar(id){
@@ -440,6 +436,10 @@ function mulaiUjian(){
   sesi.kelas = kelas;
   sesi.namaSiswa = nama;
   sesi.kunci = kunciAktif;
+  
+  // Tentukan total soal secara dinamis berdasarkan panjang kunci jawaban
+  totalSoalAktif = sesi.kunci ? sesi.kunci.length : 40;
+
   sesi.mulai = Date.now();
   jawaban = {};
   ragu = {};
@@ -454,6 +454,8 @@ function mulaiUjian(){
 
   $('hdrNama').textContent = nama;
   $('hdrKelasMapel').textContent = kelas + ' · ' + sesi.nama;
+  $('totalSoalTeks').textContent = totalSoalAktif; // Perbarui teks UI
+  
   renderGridNavigasi();
   renderSoal();
   tampilLayar('layarUjian');
@@ -484,6 +486,8 @@ function muatSesiTersimpan(){
       jawaban = obj.jawaban || {};
       ragu = obj.ragu || {};
       deadline = parseInt(w,10) || 0;
+      // Setel ulang total soal aktif saat memuat sesi
+      totalSoalAktif = sesi.kunci ? sesi.kunci.length : 40;
       return true;
     }
   }catch(e){}
@@ -543,7 +547,7 @@ function kunciSemuaInput(){
 function renderGridNavigasi(){
   const grid = $('gridNavigasi');
   grid.innerHTML = '';
-  for(let i=1;i<=TOTAL_SOAL;i++){
+  for(let i=1;i<=totalSoalAktif;i++){
     const b = document.createElement('button');
     b.className = 'btn-nav';
     b.textContent = i;
@@ -555,7 +559,7 @@ function renderGridNavigasi(){
 
 function updateGridStatus(){
   const grid = $('gridNavigasi').children;
-  for(let i=1;i<=TOTAL_SOAL;i++){
+  for(let i=1;i<=totalSoalAktif;i++){
     const b = grid[i-1];
     b.classList.remove('terjawab','ragu','aktif');
     if(ragu[i]) b.classList.add('ragu');
@@ -588,7 +592,7 @@ function pilihJawaban(h){
 }
 
 function soalSebelumnya(){ if(soalAktif>1){ soalAktif--; renderSoal(); } }
-function soalBerikutnya(){ if(soalAktif<TOTAL_SOAL){ soalAktif++; renderSoal(); } }
+function soalBerikutnya(){ if(soalAktif<totalSoalAktif){ soalAktif++; renderSoal(); } }
 function tandaiRagu(){
   if(ujianSelesai) return;
   ragu[soalAktif] = !ragu[soalAktif];
@@ -600,21 +604,22 @@ function tandaiRagu(){
 function hitungSkor(){
   const kunci = sesi.kunci || "";
   let benar=0, salah=0, kosong=0;
-  for(let i=1;i<=TOTAL_SOAL;i++){
+  for(let i=1;i<=totalSoalAktif;i++){
     const j = jawaban[i];
     const k = kunci[i-1] || '';
     if(!j) kosong++;
     else if(j === k) benar++;
     else salah++;
   }
-  const skor = Math.round((benar/TOTAL_SOAL)*100);
+  // Perhitungan skor disesuaikan dengan total soal (25 atau 40)
+  const skor = Math.round((benar/totalSoalAktif)*100);
   return { benar, salah, kosong, skor };
 }
 
 /* ================= SELESAI & KIRIM ================= */
 async function konfirmasiSelesai(){
   if(ujianSelesai) return;
-  const belum = TOTAL_SOAL - Object.keys(jawaban).length;
+  const belum = totalSoalAktif - Object.keys(jawaban).length;
   const teks = belum > 0
     ? `Masih ada ${belum} soal belum dijawab. Yakin ingin menyelesaikan ujian?`
     : 'Yakin ingin menyelesaikan dan mengirim jawaban?';
@@ -890,6 +895,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
   if(muatSesiTersimpan() && sesi && deadline > Date.now()){
     $('hdrNama').textContent = sesi.namaSiswa || '—';
     $('hdrKelasMapel').textContent = (sesi.kelas||'') + ' · ' + (sesi.nama||'');
+    $('totalSoalTeks').textContent = totalSoalAktif; // Setel teks UI setelah refresh
     renderGridNavigasi();
     renderSoal();
     tampilLayar('layarUjian');
